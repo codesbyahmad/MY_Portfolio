@@ -352,7 +352,7 @@ document.addEventListener("DOMContentLoaded", function () {
     observer.observe(progressSection);
 });
 
-/*------------------------------------- Contact Form Handler & Error Routing -------------------------------------*/
+/*------------------------------------- Contact Form Handler (mailto fallback) -------------------------------------*/
 document.addEventListener("DOMContentLoaded", function () {
     const contactForm = document.getElementById("contact-form");
     if (!contactForm) return;
@@ -366,36 +366,17 @@ document.addEventListener("DOMContentLoaded", function () {
         const message = document.getElementById("message").value.trim();
 
         if (!name || !email || !subject || !message) {
-            return; // Silently stops if fields are empty without popping dialog boxes
+            const note = document.createElement("p");
+            note.className = "form-note";
+            note.textContent = "Please fill in all fields before sending.";
+            contactForm.parentNode.insertBefore(note, contactForm.nextSibling);
+            return;
         }
 
-        const formData = {
-            to_email: "ahmadshiraz912@gmail.com",
-            from_name: name,
-            from_email: email,
-            subject: subject,
-            message: message
-        };
+        // Clean mailto fallback (matches the contact email address).
+        const body = "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message;
+        const mailtoUrl = "mailto:ahmadshiraz912@icloud.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
-        // If using EmailJS or another backend service, configure it here.
-        // On error or direct fallback routing:
-        try {
-            throw new Error("Direct routing fallback");
-        } catch (error) {
-            handleFormError(error, formData);
-        }
+        window.location.href = mailtoUrl;
     });
 });
-
-function handleFormError(error, formData) {
-    console.error("Form submission error:", error);
-
-    // Automatically routes directly to ahmadshiraz912@gmail.com with pre-filled content (no alert popups)
-    const mailtoUrl = `mailto:ahmadshiraz912@gmail.com?subject=${encodeURIComponent(
-        formData.subject
-    )}&body=${encodeURIComponent(
-        `Name: ${formData.from_name}\nEmail: ${formData.from_email}\n\nMessage:\n${formData.message}`
-    )}`;
-
-    window.location.href = mailtoUrl;
-}

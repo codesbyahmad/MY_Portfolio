@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Ahmad Sheraz - Robotics & AI Student | Software Developer</title>
+    <title>Ahmad Sheraz | Robotics, ROS 2 & Applied AI Engineer</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/svg/favicon.svg">
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/media-query.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -23,10 +24,21 @@
             color: var(--text-color);
             font-family: Arial, sans-serif;
         }
+
+        /* Accessible focus states (light + dark themes) */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 3px solid var(--theme-color);
+            outline-offset: 2px;
+        }
+
         .page-loader {
             position: fixed;
             inset: 0;
-            background: white;
+            background: var(--primary-color);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -63,9 +75,8 @@
         .resume-box img {
             max-width: 100%;
         }
-        .feature-box-01,
         .portfolio-box,
-        .resume-box,
+        .feature-box-01,
         .contact-box-main {
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
         }
@@ -113,14 +124,6 @@
         .portfolio-box:hover img {
             transform: scale(1.04);
         }
-        .portfolio-box-link {
-            display: flex;
-            color: inherit;
-            text-decoration: none;
-        }
-        .portfolio-box-link .portfolio-box {
-            width: 100%;
-        }
         .portfolio-type {
             position: absolute;
             left: 14px;
@@ -144,26 +147,62 @@
             line-height: 1.25;
             margin-bottom: 9px;
         }
-        .portfolio-info span {
+        .portfolio-info > span {
             display: block;
             color: var(--sub-text);
             font-size: 15px;
             line-height: 1.65;
         }
+        /* Concise 2-line description for project cards */
+        .portfolio-desc {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
         .portfolio-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 7px;
+            gap: 8px;
             margin-top: 16px;
         }
         .portfolio-tags span {
             display: inline-flex;
-            padding: 5px 9px;
+            padding: 5px 12px;
             border: 1px solid var(--border-colors);
             border-radius: 999px;
             color: var(--sub-text);
             font-size: 12px;
             line-height: 1;
+        }
+        /* Aligned action links on project cards */
+        .portfolio-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .portfolio-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: var(--theme-color);
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+        .portfolio-action:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+        .portfolio-action.ghost {
+            background: transparent;
+            color: var(--theme-color);
+            border: 1px solid var(--theme-color);
         }
         .helpstext {
             margin-top: 10px;
@@ -245,13 +284,18 @@
         }
         .theme-toggle .icon.hidden { display: none; }
 
-        /* Fix: cards with a HARDCODED white background keep dark, readable text in BOTH themes.
-           Note: .portfolio-info is intentionally excluded — its card uses var(--primary-color),
-           which is already theme-aware, so its text correctly uses var(--text-color)/var(--sub-text). */
+        /* Capability feature cards (theme-aware, consistent with other cards) */
+        .feature-box-01 {
+            background: var(--primary-color);
+            border: 1px solid var(--border-colors);
+            border-radius: 12px;
+        }
+
+        /* Theme-aware card text (removed hardcoded light-theme overrides) */
         .resume-box,
         .feature-box-01,
         .contact-box-main {
-            color: #1a1a1a;
+            color: inherit;
         }
         .resume-box h4,
         .resume-box h5,
@@ -264,11 +308,11 @@
         .contact-box-main p,
         .contact-box-main a,
         .contact-box-main .contact-email-text {
-            color: #1a1a1a !important;
+            color: inherit;
         }
         .resume-box .portfolio-tags span {
-            color: #444 !important;
-            border-color: #ddd !important;
+            color: var(--sub-text);
+            border-color: var(--border-colors);
         }
 
         /* Tablet / mobile layout */
@@ -307,6 +351,110 @@
             .menu-head { margin-top: 60px; }
             #box { font-size: 22px; letter-spacing: 1px; }
         }
+
+        /* ================= New / refined styles ================= */
+
+        /* Utility helpers used in About/Experience content blocks */
+        .row { display: grid; gap: 16px; }
+        .font-14 { font-size: 14px; line-height: 1.5; color: var(--text-color); }
+        .border-left-2 { padding-left: 12px; border-left: 2px solid var(--theme-color); }
+        .text-muted { color: var(--sub-text); }
+        .my-2 { margin-top: 8px; margin-bottom: 8px; }
+
+        /* Project category filter bar */
+        .project-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 24px 0 6px 0;
+        }
+        .project-filter-btn {
+            padding: 9px 18px;
+            border: 1px solid var(--border-colors);
+            border-radius: 999px;
+            background: var(--primary-color);
+            color: var(--text-color);
+            font-family: Inter, Arial, sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .project-filter-btn:hover {
+            border-color: var(--theme-color);
+            color: var(--theme-color);
+        }
+        .project-filter-btn.active {
+            background: var(--theme-color);
+            border-color: var(--theme-color);
+            color: #fff;
+        }
+
+        /* Hero availability badge */
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(184, 138, 106, 0.6);
+            background: rgba(184, 138, 106, 0.12);
+            color: var(--text-color);
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .availability-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2ecc71;
+            box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.6);
+            animation: availabilityPulse 2s infinite;
+        }
+        @keyframes availabilityPulse {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.55); }
+            70% { box-shadow: 0 0 0 10px rgba(46, 204, 113, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+
+        /* Hero action buttons */
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 26px;
+        }
+        .hero-actions .connect-btn {
+            width: auto;
+            min-width: 180px;
+            padding: 0 26px;
+        }
+
+        /* Standardized tech chip list (About section / Technical Skills) */
+        .tech-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+        .tech-chips span {
+            display: inline-flex;
+            padding: 8px 16px;
+            border: 1px solid var(--border-colors);
+            border-radius: 20px;
+            color: var(--sub-text);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* Contact form note */
+        .form-note {
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--sub-text);
+            line-height: 1.5;
+        }
     </style>
 </head>
 <body class="header-sticky">
@@ -333,21 +481,21 @@
             <ul class="menu-list-ul">
                 <li><a class="active" href="#home"><span>Home</span></a></li>
                 <li><a href="#about"><span>About</span></a></li>
-                <li><a href="#services"><span>Services</span></a></li>
-                <li><a href="#work"><span>Portfolio</span></a></li>
-                <li><a href="#resume"><span>Resume</span></a></li>
+                <li><a href="#services"><span>Capabilities</span></a></li>
+                <li><a href="#work"><span>Projects</span></a></li>
+                <li><a href="#experience"><span>Experience</span></a></li>
                 <li><a href="#contact"><span>Contact</span></a></li>
             </ul>
         </div>
 
         <div class="social-media">
-            <a href="https://github.com/codesbyahmad" target="_blank" rel="noreferrer" aria-label="GitHub"><img src="assets/images/svg/github-external.svg" alt="GitHub" style="width:20px; height:20px;"></a>
-            <a href="https://www.linkedin.com/in/ahmad-shiraz" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src="assets/images/svg/linkedin-external.svg" alt="LinkedIn" style="width:20px; height:20px;"></a>
-            <a href="https://wa.me/92309114407" target="_blank" rel="noreferrer" aria-label="WhatsApp"><img src="assets/images/svg/whatsapp-external.svg" alt="WhatsApp" style="width:20px; height:20px;"></a>
-            <a href="https://www.instagram.com/ahmad_.sheraz?stkn=enRvcDh1eXZ5a3Jx&utm_source=qr" target="_blank" rel="noreferrer" aria-label="Instagram"><img src="assets/images/svg/instagram-external.svg" alt="Instagram" style="width:20px; height:20px;"></a>
+            <a href="https://github.com/codesbyahmad" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="assets/images/svg/github-external.svg" alt="GitHub" style="width:20px; height:20px;"></a>
+            <a href="https://www.linkedin.com/in/ahmad-shiraz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="assets/images/svg/linkedin-external.svg" alt="LinkedIn" style="width:20px; height:20px;"></a>
+            <a href="https://wa.me/923091144407" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><img src="assets/images/svg/whatsapp-external.svg" alt="WhatsApp" style="width:20px; height:20px;"></a>
+            <a href="https://www.instagram.com/ahmad_.sheraz/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/images/svg/instagram-external.svg" alt="Instagram" style="width:20px; height:20px;"></a>
         </div>
 
-        <div class="copyrights">© 2026 Ahmad Sheraz</div>
+        <div class="copyrights">Ac 2026 Ahmad Sheraz</div>
     </aside>
 
     <div class="horizontal-wrapper" id="horizontalWrapper">
@@ -355,16 +503,19 @@
             <div class="sec-one-containe">
                 <div class="title-small">Hello, I&apos;m</div>
                 <div class="head-text">Ahmad Sheraz</div>
-                <div class="desgin-name">
-                    <div class="web-sub-text"><span id="type-it">Robotics Student</span></div>
-                </div>
+                <div class="web-sub-text">Robotics & AI Engineer · BSRAI @ University of Lahore</div>
+                <div class="availability-badge"><span class="availability-dot"></span> Open to AI / Robotics Internships & Collaborations</div>
                 <p class="sub-etx preci">
-                    5th-semester BS Robotics &amp; AI student at the University of Lahore. Building robotic systems and AI applications across ROS 2, embedded hardware, LangChain, and computer vision.
+                    I design end-to-end intelligent systems — from ROS 2 simulations and ESP32-S3 hardware prototypes to production RAG agents and real-time computer vision apps.
                 </p>
-                <a class="connect-btn" href="#contact">
-                    <span class="btn-text">Contact Me</span>
-                    <span class="btn-arrow">→</span>
-                </a>
+                <div class="hero-actions">
+                    <a class="connect-btn" href="#contact">
+                        <span class="btn-text">Contact Me</span>
+                    </a>
+                    <a class="connect-btn" href="#experience">
+                        <span class="btn-text">Resume / CV</span>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -375,22 +526,22 @@
                 <p class="helpstext unifi fade_up">I work at the intersection of robotics, AI systems, and computer vision — from ROS 2 and embedded controllers to LangChain apps and real-time vision pipelines.</p>
                 <div class="about-text" style="margin-top: 24px;">
                     <h4 style="font-size: 32px; margin-bottom: 12px;">Ahmad Sheraz</h4>
-                    <p class="sub-etx">BS Robotics &amp; AI Student · 5th semester</p>
+                    <p class="sub-etx">BS Robotics &amp; AI Student, 5th semester</p>
                     <p style="margin-top: 18px;">I have built a 6-DOF robotic arm and several AI applications, and I am currently developing a solar cleaning robot and a Limo robot system on ROS 2. I focus on rapid prototyping and systems that can be demonstrated end-to-end.</p>
                     <div class="row" style="display:grid; grid-template-columns:repeat(2, minmax(180px, 1fr)); gap:16px; margin-top:24px;">
-                        <div class="font-14 border-left-2 border-theme my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                        <div class="font-14 border-left-2 my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                             <span class="text-muted d-block">University</span>
                             <strong>University of Lahore</strong>
                         </div>
-                        <div class="font-14 border-left-2 border-theme my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                        <div class="font-14 border-left-2 my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                             <span class="text-muted d-block">Program</span>
                             <strong>BS Robotics &amp; AI</strong>
                         </div>
-                        <div class="font-14 border-left-2 border-theme my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                        <div class="font-14 border-left-2 my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                             <span class="text-muted d-block">CGPA</span>
                             <strong>3.30 / 4.0</strong>
                         </div>
-                        <div class="font-14 border-left-2 border-theme my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                        <div class="font-14 border-left-2 my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                             <span class="text-muted d-block">Location</span>
                             <strong>Lahore, Pakistan</strong>
                         </div>
@@ -399,19 +550,19 @@
                     <div style="margin-top: 32px;">
                         <h5 style="font-size: 20px; margin-bottom: 14px;">What I bring to a project</h5>
                         <div class="row" style="display:grid; grid-template-columns:repeat(2, minmax(180px, 1fr)); gap:16px;">
-                            <div class="font-14 border-left-2 border-theme my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                            <div class="font-14 border-left-2 my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                                 <strong>Cross-disciplinary thinking</strong>
                                 <p style="margin-top:4px;">Comfortable moving between hardware logic and software implementation.</p>
                             </div>
-                            <div class="font-14 border-left-2 border-theme my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                            <div class="font-14 border-left-2 my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                                 <strong>Fast, hands-on learner</strong>
                                 <p style="margin-top:4px;">Picks up new frameworks and tools quickly through building real projects.</p>
                             </div>
-                            <div class="font-14 border-left-2 border-theme my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                            <div class="font-14 border-left-2 my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                                 <strong>Problem-first mindset</strong>
                                 <p style="margin-top:4px;">Starts from the real-world use case, then chooses the simplest working solution.</p>
                             </div>
-                            <div class="font-14 border-left-2 border-theme my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                            <div class="font-14 border-left-2 my-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                                 <strong>Deployment-ready output</strong>
                                 <p style="margin-top:4px;">Builds projects meant to be shipped and demoed, not just prototyped.</p>
                             </div>
@@ -420,15 +571,23 @@
 
                     <div style="margin-top: 32px;">
                         <h5 style="font-size: 20px; margin-bottom: 14px;">Tools &amp; technologies</h5>
-                        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                            <span style="padding:8px 16px; border:1px solid var(--border-colors); border-radius:20px; font-size:14px;">ROS 2 Humble</span>
-                            <span style="padding:8px 16px; border:1px solid var(--border-colors); border-radius:20px; font-size:14px;">Python</span>
-                            <span style="padding:8px 16px; border:1px solid var(--border-colors); border-radius:20px; font-size:14px;">LangChain</span>
-                            <span style="padding:8px 16px; border:1px solid var(--border-colors); border-radius:20px; font-size:14px;">Streamlit</span>
-                            <span style="padding:8px 16px; border:1px solid var(--border-colors); border-radius:20px; font-size:14px;">OpenCV</span>
-                            <span style="padding:8px 16px; border:1px solid var(--border-colors); border-radius:20px; font-size:14px;">Arduino / ESP32</span>
-                            <span style="padding:8px 16px; border:1px solid var(--border-colors); border-radius:20px; font-size:14px;">Gazebo</span>
-                            <span style="padding:8px 16px; border:1px solid var(--border-colors); border-radius:20px; font-size:14px;">Git</span>
+                        <div class="tech-chips">
+                            <span>ROS 2 Humble</span>
+                            <span>Gazebo</span>
+                            <span>Python</span>
+                            <span>LangChain</span>
+                            <span>Streamlit</span>
+                            <span>OpenCV</span>
+                            <span>MediaPipe</span>
+                            <span>ESP32-S3</span>
+                            <span>Arduino</span>
+                            <span>ChromaDB</span>
+                            <span>MongoDB</span>
+                            <span>Docker</span>
+                            <span>Git / GitHub</span>
+                            <span>Vercel</span>
+                            <span>Render</span>
+                            <span>Firebase</span>
                         </div>
                     </div>
 
@@ -445,27 +604,27 @@
                 <h3 class="sub-text-sec fade_up">Capabilities</h3>
                 <p class="helpstext unifi fade_up">Core technical competencies and project execution areas.</p>
                 <div class="row" style="display:grid; grid-template-columns:repeat(2, minmax(180px, 1fr)); gap:18px; margin-top:30px;">
-                    <div class="feature-box-01 bg-white" style="padding:20px; background:#fff; border-radius:12px;">
+                    <div class="feature-box-01" style="padding:20px; border-radius:12px;">
                         <div class="icon"><i class="fas fa-robot"></i></div>
                         <div class="feature-content"><h5>Robotics with ROS 2</h5><p>ROS 2 Humble, Gazebo simulation, sensors, motors, and controller systems.</p></div>
                     </div>
-                    <div class="feature-box-01 bg-white" style="padding:20px; background:#fff; border-radius:12px;">
+                    <div class="feature-box-01" style="padding:20px; border-radius:12px;">
                         <div class="icon"><i class="fas fa-brain"></i></div>
                         <div class="feature-content"><h5>AI App Development</h5><p>Streamlit apps with LangChain, OpenAI, and Gemini for guidance and agents.</p></div>
                     </div>
-                    <div class="feature-box-01 bg-white" style="padding:20px; background:#fff; border-radius:12px;">
+                    <div class="feature-box-01" style="padding:20px; border-radius:12px;">
                         <div class="icon"><i class="fas fa-database"></i></div>
                         <div class="feature-content"><h5>RAG Systems</h5><p>Document-grounded agents with ChromaDB and similarity-gated retrieval.</p></div>
                     </div>
-                    <div class="feature-box-01 bg-white" style="padding:20px; background:#fff; border-radius:12px;">
+                    <div class="feature-box-01" style="padding:20px; border-radius:12px;">
                         <div class="icon"><i class="fas fa-eye"></i></div>
                         <div class="feature-content"><h5>Computer Vision</h5><p>Real-time detection, tracking, and gesture recognition with OpenCV and MediaPipe.</p></div>
                     </div>
-                    <div class="feature-box-01 bg-white" style="padding:20px; background:#fff; border-radius:12px;">
+                    <div class="feature-box-01" style="padding:20px; border-radius:12px;">
                         <div class="icon"><i class="fas fa-microchip"></i></div>
                         <div class="feature-content"><h5>Embedded Systems</h5><p>Arduino and ESP32 with sensors, servo control, and Firebase.</p></div>
                     </div>
-                    <div class="feature-box-01 bg-white" style="padding:20px; background:#fff; border-radius:12px;">
+                    <div class="feature-box-01" style="padding:20px; border-radius:12px;">
                         <div class="icon"><i class="fas fa-code"></i></div>
                         <div class="feature-content"><h5>Deployment</h5><p>Git/GitHub, n8n automation, and hosting on Render and Firebase.</p></div>
                     </div>
@@ -476,118 +635,146 @@
         <section class="panel" id="work">
             <div class="left-img work-bg" style="width: 50%;"></div>
             <div class="right-content">
-                <h3 class="sub-text-sec fade_up">Featured projects</h3>
+                <h3 class="sub-text-sec fade_up">Featured Projects</h3>
                 <p class="helpstext unifi fade_up">Robotics systems and AI applications from coursework and independent work.</p>
+                <div class="project-filter-bar" role="group" aria-label="Filter projects by category">
+                    <button type="button" class="project-filter-btn active" data-filter="All">All</button>
+                    <button type="button" class="project-filter-btn" data-filter="AI &amp; RAG">AI &amp; RAG</button>
+                    <button type="button" class="project-filter-btn" data-filter="Robotics &amp; ROS 2">Robotics &amp; ROS 2</button>
+                    <button type="button" class="project-filter-btn" data-filter="Computer Vision">Computer Vision</button>
+                </div>
                 <div class="portfolio-grid">
-                    <a class="portfolio-box-link" href="https://finwiseai-ai.streamlit.app/" target="_blank" rel="noreferrer" aria-label="Open FinWise AI live demo">
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="AI &amp; RAG" data-category="AI Systems">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/finwise-card-external.jpg" alt="FinWise AI finance documents">
+                            <img src="assets/images/projects/agentwatch.svg" alt="AgentWatch AI agent monitoring dashboard preview">
+                            <span class="portfolio-type">AI Systems</span>
+                        </div>
+                        <div class="portfolio-info">
+                            <h5>AgentWatch</h5>
+                            <span class="portfolio-desc">Production AI agent inspection and monitoring platform featuring a 7-step inspection pipeline, a 30-trace evaluation benchmark, and a policy engine.</span>
+                            <div class="portfolio-tags"><span>Next.js</span><span>MongoDB</span><span>Gemini</span><span>Vercel</span></div>
+                            <div class="portfolio-actions">
+                                <a class="portfolio-action" href="https://agentwatch-blond.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-box" data-filter="AI &amp; RAG">
+                        <div class="portfolio-image">
+                            <img src="assets/images/portfolio/finwise-card-external.jpg" alt="FinWise AI finance documents preview">
                             <span class="portfolio-type">AI product</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>FinWise AI</h5>
-                            <span>Personal finance advisor that predicts savings and alerts users to future money shortfalls. Built with Streamlit, LangChain, and Gemini.</span>
+                            <span class="portfolio-desc">Personal finance advisor that predicts savings and alerts users to future money shortfalls.</span>
                             <div class="portfolio-tags"><span>Streamlit</span><span>LangChain</span><span>Gemini</span></div>
+                            <div class="portfolio-actions">
+                                <a class="portfolio-action" href="https://finwiseai-ai.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
                         </div>
                     </div>
-                    </a>
-                    <a class="portfolio-box-link" href="https://mediguide-clinical-aii.streamlit.app/" target="_blank" rel="noreferrer" aria-label="Open MedGuide AI live demo">
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="AI &amp; RAG">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/medguide-healthcare-tech.jpg" alt="MedGuide AI healthcare technology">
+                            <img src="assets/images/portfolio/medguide-healthcare-tech.jpg" alt="MedGuide AI healthcare technology preview">
                             <span class="portfolio-type">Healthcare AI</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>MedGuide AI</h5>
-                            <span>Medical assessment app with source-backed guidance from current medical resources. Refined over several versions and user-tested.</span>
+                            <span class="portfolio-desc">Medical assessment app with source-backed guidance from current medical resources.</span>
                             <div class="portfolio-tags"><span>Streamlit</span><span>LangChain</span><span>OpenAI</span></div>
+                            <div class="portfolio-actions">
+                                <a class="portfolio-action" href="https://mediguide-clinical-aii.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
                         </div>
                     </div>
-                    </a>
-                    <a class="portfolio-box-link" href="https://helix-aii.streamlit.app/" target="_blank" rel="noreferrer" aria-label="Open Helix AI live demo">
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="AI &amp; RAG">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/helix-ai-external.jpg" alt="Helix AI technical intelligence project">
+                            <img src="assets/images/portfolio/helix-ai-external.jpg" alt="Helix AI technical intelligence project preview">
                             <span class="portfolio-type">AI systems</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>Helix AI</h5>
-                            <span>An intelligent systems project focused on connecting structured knowledge, technical reasoning, and practical AI workflows.</span>
-                            <div class="portfolio-tags"><span>Python</span><span>AI workflows</span><span>Research</span></div>
+                            <span class="portfolio-desc">Intelligent systems project focused on connecting structured knowledge, technical reasoning, and practical AI workflows.</span>
+                            <div class="portfolio-tags"><span>Python</span><span>Research</span></div>
+                            <div class="portfolio-actions">
+                                <a class="portfolio-action" href="https://helix-aii.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
                         </div>
                     </div>
-                    </a>
-                    <a class="portfolio-box-link" href="https://supportpearlz-ai.streamlit.app/" target="_blank" rel="noreferrer" aria-label="Open SupportPearlz live demo">
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="AI &amp; RAG">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/supportpearlz-external.jpg" alt="SupportPearlz support workspace">
+                            <img src="assets/images/portfolio/supportpearlz-external.jpg" alt="SupportPearlz support workspace preview">
                             <span class="portfolio-type">Support platform</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>SupportPearlz AI</h5>
-                            <span>RAG support agent answering from PDF, DOCX, CSV and Markdown with similarity-gated retrieval to reduce hallucinations.</span>
+                            <span class="portfolio-desc">RAG support agent answering from PDF, DOCX, CSV and Markdown with similarity-gated retrieval to reduce hallucinations.</span>
                             <div class="portfolio-tags"><span>LangChain</span><span>ChromaDB</span><span>OpenAI</span></div>
+                            <div class="portfolio-actions">
+                                <a class="portfolio-action" href="https://supportpearlz-ai.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
                         </div>
                     </div>
-                    </a>
-                    <a class="portfolio-box-link" href="https://see-and-describe-4fx7u5s5hldcnsxwabqdgn.streamlit.app/" target="_blank" rel="noreferrer" aria-label="Open See-and-Describe source repository">
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="Computer Vision">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/see-and-describe-external.jpg" alt="See-and-Describe computer vision project">
+                            <img src="assets/images/portfolio/see-and-describe-external.jpg" alt="See-and-Describe computer vision project preview">
                             <span class="portfolio-type">Computer vision</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>Computer Vision Pipelines</h5>
-                            <span>Real-time object detection, tracking and gesture recognition with OpenCV and MediaPipe.</span>
-                            <div class="portfolio-tags"><span>Computer vision</span><span>Python</span><span>AI</span></div>
+                            <span class="portfolio-desc">Real-time object detection, tracking and gesture recognition with OpenCV and MediaPipe.</span>
+                            <div class="portfolio-tags"><span>OpenCV</span><span>MediaPipe</span><span>Python</span></div>
+                            <div class="portfolio-actions">
+                                <a class="portfolio-action" href="https://see-and-describe-4fx7u5s5hldcnsxwabqdgn.streamlit.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
                         </div>
                     </div>
-                    </a>
-                    
-                    <a class="portfolio-box-link" href="https://low-vision-assessment.onrender.com/" target="_blank" rel="noreferrer" aria-label="Open Low Vision Assessment live demo">
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="Computer Vision">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/see-and-describe-external.jpg" alt="Low Vision Assessment">
+                            <img src="assets/images/projects/low-vision-assessment.svg" alt="Low vision assessment tool preview">
                             <span class="portfolio-type">Web app</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>Low Vision Assessment</h5>
-                            <span>18-task low-vision assessment tool with participant data capture and Excel/CSV export. Built in two working days.</span>
+                            <span class="portfolio-desc">18-task low-vision assessment tool with participant data capture and Excel/CSV export.</span>
                             <div class="portfolio-tags"><span>Web App</span><span>Render</span><span>Export</span></div>
+                            <div class="portfolio-actions">
+                                <a class="portfolio-action" href="https://low-vision-assessment.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
                         </div>
                     </div>
-                    </a>
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="Robotics &amp; ROS 2">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/helix-ai-external.jpg" alt="Solar Cleaning Robot">
+                            <img src="assets/images/projects/solar-cleaning-robot.svg" alt="Solar cleaning robot preview">
                             <span class="portfolio-type">Robotics</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>Solar Cleaning Robot</h5>
-                            <span>Crawling panel cleaner with microfiber roller and water nozzle. Edge sensors and controller manage repositioning. Arduino, ESP32, Firebase.</span>
-                            <div class="portfolio-tags"><span>Arduino</span><span>ESP32</span><span>Firebase</span></div>
+                            <span class="portfolio-desc">Solar panel cleaning robot with ESP32-S3, a continuous full-width cleaning roller driven at the outer edges by belts and gears, plus simulation and hardware verification.</span>
+                            <div class="portfolio-tags"><span>ESP32-S3</span><span>Arduino</span><span>ROS 2</span></div>
+                            <div class="portfolio-actions">
+                                <a class="portfolio-action ghost" href="https://github.com/codesbyahmad/SolarCleaing-Bot" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </div>
                         </div>
                     </div>
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="Robotics &amp; ROS 2">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/supportpearlz-external.jpg" alt="Limo Robot System">
+                            <img src="assets/images/projects/limo-robot-system.svg" alt="Limo robot system preview">
                             <span class="portfolio-type">ROS 2</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>Limo Robot System</h5>
-                            <span>Fundamental Limo-style system with sensors, motors and controller, developed and tested in Gazebo on ROS 2 Humble.</span>
+                            <span class="portfolio-desc">Limo-style system with sensors, motors and controller, developed and tested in Gazebo on ROS 2 Humble.</span>
                             <div class="portfolio-tags"><span>ROS 2</span><span>Gazebo</span><span>Linux</span></div>
                         </div>
                     </div>
-                    <div class="portfolio-box">
+                    <div class="portfolio-box" data-filter="Robotics &amp; ROS 2">
                         <div class="portfolio-image">
-                            <img src="assets/images/portfolio/medguide-healthcare-tech.jpg" alt="6-DOF Robotic Arm">
+                            <img src="assets/images/projects/6-dof-robotic-arm.svg" alt="6-DOF robotic arm preview">
                             <span class="portfolio-type">Robotics</span>
                         </div>
                         <div class="portfolio-info">
                             <h5>6-DOF Robotic Arm</h5>
-                            <span>Prototype industrial-style arm for moving objects between locations. Built with controller, servos and motors at prototype scale.</span>
+                            <span class="portfolio-desc">Prototype industrial-style arm for moving objects between locations, built with controller, servos and motors at prototype scale.</span>
                             <div class="portfolio-tags"><span>Servos</span><span>Motors</span><span>Controller</span></div>
                         </div>
                     </div>
@@ -595,25 +782,30 @@
             </div>
         </section>
 
-        <section class="panel" id="resume">
+        <section class="panel" id="experience">
             <div class="left-img resume-bg" style="width: 50%;"></div>
             <div class="right-content">
                 <h3 class="sub-text-sec fade_up">Education &amp; experience</h3>
                 <p class="helpstext unifi fade_up">Academic path, training, and certifications.</p>
-                <div class="resume-box" style="margin-top:28px; padding:24px; border:1px solid #eee; border-radius:16px; background:#fff;">
+                <div style="margin-top:28px;">
+                    <a class="connect-btn" href="#experience">
+                        <span class="btn-text">Resume / CV</span>
+                    </a>
+                </div>
+                <div class="resume-box" style="margin-top:28px; padding:24px; border:1px solid var(--border-colors); border-radius:16px; background:var(--primary-color);">
                     <ul>
                         <li>
                             <div class="icon"><i class="fas fa-user-graduate"></i></div>
-                            <span class="time">Sept 2023 – May 2028 (expected)</span>
+                            <span class="time">Sept 2023 - May 2028 (expected)</span>
                             <h5>BS Robotics &amp; Artificial Intelligence</h5>
                             <p class="institute">University of Lahore · CGPA 3.30 / 4.0 · 5th semester</p>
                             <p>Robotics, AI systems, computer vision, embedded systems, and ROS-based projects.</p>
                         </li>
                         <li style="margin-top:20px;">
                             <div class="icon"><i class="fas fa-briefcase"></i></div>
-                            <span class="time">Jun – Sept 2026</span>
+                            <span class="time">Jun - Sept 2026</span>
                             <h5>AI Trainee</h5>
-                            <p class="institute">Tech Joint Lahore (NAVTTC, Govt. of Pakistan)</p>
+                            <p class="institute">TechJoint Lahore (NAVTTC, Govt. of Pakistan)</p>
                             <p>Training in Machine Learning, Deep Learning and Agentic AI, with course project systems.</p>
                         </li>
                         <li style="margin-top:20px;">
@@ -624,44 +816,48 @@
                         </li>
                         <li style="margin-top:20px;">
                             <div class="icon"><i class="fas fa-certificate"></i></div>
-                            <span class="time">Jun – Sept 2026</span>
+                            <span class="time">Jun - Sept 2026</span>
                             <h5>AI Certification</h5>
-                            <p class="institute">NAVTTC, Govt. of Pakistan · Tech Joint Lahore</p>
+                            <p class="institute">NAVTTC, Govt. of Pakistan · TechJoint Lahore</p>
                         </li>
                     </ul>
                 </div>
 
-                <div class="resume-box" style="margin-top:20px; padding:24px; border:1px solid #eee; border-radius:16px; background:#fff;">
+                <div class="resume-box" style="margin-top:20px; padding:24px; border:1px solid var(--border-colors); border-radius:16px; background:var(--primary-color);">
                     <h5 style="margin-bottom: 14px;">Technical Skills</h5>
-                    <div class="portfolio-tags" style="margin-top:0;">
+                    <div class="tech-chips">
                         <span>ROS 2 Humble</span>
                         <span>Gazebo</span>
-                        <span>Arduino</span>
-                        <span>ESP32</span>
                         <span>Python</span>
                         <span>LangChain</span>
                         <span>Streamlit</span>
-                        <span>OpenAI / Gemini</span>
-                        <span>RAG / ChromaDB</span>
                         <span>OpenCV</span>
                         <span>MediaPipe</span>
-                        <span>Git / Render / Firebase</span>
+                        <span>ESP32-S3</span>
+                        <span>Arduino</span>
+                        <span>ChromaDB</span>
+                        <span>MongoDB</span>
+                        <span>Docker</span>
+                        <span>Git / GitHub</span>
+                        <span>Vercel</span>
+                        <span>Render</span>
+                        <span>Firebase</span>
                     </div>
                 </div>
 
-                <div class="resume-box" style="margin-top:20px; padding:24px; border:1px solid #eee; border-radius:16px; background:#fff;">
+                <div class="resume-box" style="margin-top:20px; padding:24px; border:1px solid var(--border-colors); border-radius:16px; background:var(--primary-color);">
                     <h5 style="margin-bottom: 14px;">Core Focus Areas</h5>
                     <div class="row" style="display:grid; grid-template-columns:repeat(2, minmax(160px, 1fr)); gap:14px;">
-                        <div class="font-14 border-left-2 border-theme" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                        <div class="font-14 border-left-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                             <strong>Robotics &amp; ROS 2</strong>
                         </div>
-                        <div class="font-14 border-left-2 border-theme" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                        <div class="font-14 border-left-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                             <strong>AI App Development</strong>
                         </div>
-                        <div class="font-14 border-left-2 border-theme" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                        <div class="font-14 border-left-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                             <strong>Computer Vision</strong>
                         </div>
-                        <div class="font-14 border-left-2 border-theme" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
+                        <div class="font-14 border-left-2" style="padding-left:12px; border-left: 2px solid var(--theme-color);">
                             <strong>Embedded Systems</strong>
                         </div>
                     </div>
@@ -675,24 +871,25 @@
                 <h3 class="sub-text-sec fade_up">Get in touch</h3>
                 <p class="helpstext unifi fade_up">For collaborations, project discussions, and technical inquiries.</p>
                 <div class="main-box-contact" style="margin-top:30px;">
-                    <div class="contact-box-main zoom_in" style="padding:20px; border:1px solid #eee; border-radius:12px; background:#fff;">
-                        <div class="mobile-icon-main"><img src="assets/images/svg/gmail-external.svg" alt="Gmail" style="width:40px;"></div>
+                    <div class="contact-box-main zoom_in" style="padding:20px; border:1px solid var(--border-colors); border-radius:12px; background:var(--primary-color);">
+                        <div class="mobile-icon-main"><img src="assets/images/svg/email.svg" alt="Email" style="width:40px;"></div>
                         <div><p class="contact-email-text">EMAIL</p><p class="contact-email"><a href="mailto:ahmadshiraz912@icloud.com">ahmadshiraz912@icloud.com</a></p></div>
                     </div>
-                    <div class="contact-box-main zoom_in" style="padding:20px; border:1px solid #eee; border-radius:12px; background:#fff;">
-                        <div class="mobile-icon-main"><img src="assets/images/svg/whatsapp-external.svg" alt="WhatsApp" style="width:40px;"></div>
+                    <div class="contact-box-main zoom_in" style="padding:20px; border:1px solid var(--border-colors); border-radius:12px; background:var(--primary-color);">
+                        <div class="mobile-icon-main"><img src="assets/images/svg/phone.svg" alt="Phone" style="width:40px;"></div>
                         <div><p class="contact-email-text">PHONE</p><p class="contact-email"><a href="tel:+923091144407">+92 309 1144407</a></p></div>
                     </div>
                 </div>
 
                 <div class="contact-form" style="margin-top:30px;">
                     <form id="contact-form">
-                        <input name="Name" id="name" placeholder="Name *" type="text">
-                        <input name="Email" id="email" placeholder="Email *" type="email">
-                        <input name="Subject" id="subject" placeholder="Subject *" type="text">
-                        <textarea name="message" id="message" placeholder="Your message *" rows="5"></textarea>
+                        <input name="Name" id="name" placeholder="Name *" type="text" required>
+                        <input name="Email" id="email" placeholder="Email *" type="email" required>
+                        <input name="Subject" id="subject" placeholder="Subject *" type="text" required>
+                        <textarea name="message" id="message" placeholder="Your message *" rows="5" required></textarea>
                         <button type="submit">Send Message</button>
                     </form>
+                    <p class="form-note">This form uses a mailto fallback to ahmadshiraz912@icloud.com. To receive email submissions directly, plug in your Formspree endpoint (for example: <code>&lt;form action="https://formspree.io/f/your-form-id" method="POST"&gt;</code>).</p>
                 </div>
             </div>
         </section>
@@ -702,34 +899,29 @@
     <script src="assets/javascript/script.js"></script>
     <script>
         (function () {
-            const typeText = document.getElementById('type-it');
-            if (!typeText) return;
-            const words = ['Robotics & AI Student', 'AI Developer', 'Robotics Builder', 'Computer Vision Developer'];
-            let wordIndex = 0;
-            let charIndex = 0;
-            let deleting = false;
-            function tick() {
-                const current = words[wordIndex % words.length];
-                if (!deleting) {
-                    charIndex++;
-                    typeText.textContent = current.slice(0, charIndex);
-                    if (charIndex >= current.length) {
-                        deleting = true;
-                        setTimeout(tick, 900);
-                        return;
-                    }
-                } else {
-                    charIndex--;
-                    typeText.textContent = current.slice(0, charIndex);
-                    if (charIndex <= 0) {
-                        deleting = false;
-                        wordIndex++;
-                    }
-                }
-                setTimeout(tick, deleting ? 45 : 110);
+            const filterButtons = document.querySelectorAll('.project-filter-btn');
+            const cards = document.querySelectorAll('.portfolio-box');
+
+            function matchesFilter(card, filter) {
+                if (filter === 'All') return true;
+                if (card.dataset.filter === filter) return true;
+                // AgentWatch is categorized as "AI Systems" but belongs to the AI & RAG filter bucket.
+                if (filter === 'AI & RAG' && card.dataset.category === 'AI Systems') return true;
+                return false;
             }
-            tick();
+
+            filterButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    filterButtons.forEach(function (b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                    const filter = btn.dataset.filter;
+                    cards.forEach(function (card) {
+                        card.style.display = matchesFilter(card, filter) ? '' : 'none';
+                    });
+                });
+            });
         })();
     </script>
 </body>
 </html>
+

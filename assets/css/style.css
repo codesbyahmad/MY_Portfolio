@@ -85,7 +85,7 @@ body {
     --primary-color: #FFFFFF;
     --theme-color: #B08A6A;
     --text-color: #000000;
-    --sub-text: #7A7A7A;
+    --sub-text: #666666;
     --border-colors: #FFE1CD;
     --icons-filter: brightness(0) saturate(100%) invert(0%) sepia(99%) saturate(0%) hue-rotate(8deg) brightness(100%) contrast(103%);
     --media-icons: brightness(0) saturate(100%) invert(35%) sepia(2%) saturate(0%) hue-rotate(152deg) brightness(97%) contrast(95%);
@@ -93,7 +93,7 @@ body {
 .dark-mode {
     --primary-color: #000000;
     --text-color: #FFFFFF;
-    --sub-text: #7C7C7C;
+    --sub-text: #A8A8A8;
     --border-colors: #282828;
     --icons-filter: brightness(0) saturate(100%) invert(99%) sepia(15%) saturate(85%) hue-rotate(344deg) brightness(111%) contrast(100%);
     --media-icons: brightness(0) saturate(100%) invert(47%) sepia(0%) saturate(483%) hue-rotate(331deg) brightness(93%) contrast(91%);
