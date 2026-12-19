@@ -366,10 +366,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const message = document.getElementById("message").value.trim();
 
         if (!name || !email || !subject || !message) {
-            const note = document.createElement("p");
-            note.className = "form-note";
-            note.textContent = "Please fill in all fields before sending.";
-            contactForm.parentNode.insertBefore(note, contactForm.nextSibling);
             return;
         }
 
